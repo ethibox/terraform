@@ -9,7 +9,7 @@ provider "scaleway" {
 
 resource "scaleway_instance_server" "manager_init" {
     count = 1
-    name  = "manager-${count.index + 1}"
+    name  = "manager-${terraform.workspace}-${count.index + 1}"
     type  = "GP1-XS"
     image = "ubuntu-bionic"
     enable_dynamic_ip = "true"
@@ -37,7 +37,7 @@ resource "scaleway_instance_server" "manager_init" {
 
 resource "scaleway_instance_server" "manager" {
     count = 0
-    name  = "manager-${count.index + 2}"
+    name  = "manager-${terraform.workspace}-${count.index + 2}"
     type  = "GP1-XS"
     image = "ubuntu-bionic"
     enable_dynamic_ip = "true"
@@ -67,7 +67,7 @@ resource "scaleway_lb_ip_beta" "ip" {}
 
 resource "scaleway_lb_beta" "base" {
     ip_id  = scaleway_lb_ip_beta.ip.id
-    name   = "Load balancer"
+    name   = "load-balancer-${terraform.workspace}"
     region = "fr-par"
     type   = "LB-S"
 }
