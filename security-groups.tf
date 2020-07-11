@@ -16,4 +16,10 @@ resource "scaleway_instance_security_group" "default" {
     action = "accept"
     port = 443
   }
+
+  inbound_rule {
+    action = "accept"
+    port = 2377
+    ip_range = "10.0.0.0/8"
+  }
 }
