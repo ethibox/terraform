@@ -37,7 +37,7 @@ resource "scaleway_instance_server" "manager" {
             "apt update && apt install -y docker.io",
             "export MANAGER_INIT_PRIVATE_DNS=$(echo ${scaleway_instance_server.manager_init.0.id}.priv.cloud.scaleway.com | cut -d/ -f2)",
             "echo \"${scaleway_instance_server.manager_init.0.private_ip} $MANAGER_INIT_PRIVATE_DNS\" >> /etc/hosts",
-            "docker swarm join $MANAGER_INIT_PRIVATE_DNS:2377 --token $(docker -H $MANAGER_INIT_PRIVATE_DNS:2375 swarm join-token -q manager)",
+            "docker swarm join $MANAGER_INIT_PRIVATE_DNS:2377 --token ${data.external.swarm_tokens.result.manager}",
             "sed -i '$ d' /etc/hosts",
         ]
     }
@@ -48,4 +48,14 @@ resource "scaleway_instance_server" "manager" {
         private_key = file("~/.ssh/id_rsa")
         host        = self.public_ip
     }
+}
+
+data "external" "swarm_tokens" {
+  program = ["./scripts/fetch-tokens.sh"]
+
+  query = {
+    host = scaleway_instance_server.manager_init.0.public_ip
+  }
+
+  depends_on = [scaleway_instance_server.manager_init]
 }
