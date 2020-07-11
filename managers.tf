@@ -4,18 +4,15 @@ resource "scaleway_instance_server" "manager_init" {
     type  = "GP1-XS"
     image = "ubuntu-bionic"
     enable_dynamic_ip = "true"
+    security_group_id = scaleway_instance_security_group.default.id
 
     provisioner "remote-exec" {
         inline = [
-            "apt update && apt install -y docker.io",
-            "systemctl daemon-reload",
-            "systemctl restart docker",
+            "export DEBIAN_FRONTEND=noninteractive",
+            "apt update && apt install -y docker.io python3-pip",
             "docker swarm init --advertise-addr ens2:2377",
-            "docker network create --driver=overlay traefik-net",
-            "bash -c 'MODE=global docker stack deploy -c <(curl -so - https://raw.githubusercontent.com/ethibox/stacks/v2/traefik-ssl.yml) traefik'",
-            "bash -c 'SCHEME=https DOMAIN=portainer.ethibox.net VOLUME_PATH=/mnt/data/portainer/ docker stack deploy -c <(curl -so - https://raw.githubusercontent.com/ethibox/stacks/v2/portainer.yml) portainer'",
-            "wget -O /lib/systemd/system/docker-volume.service https://raw.githubusercontent.com/ethibox/stacks/master/docker-volume.service",
-            "systemctl enable --now docker-volume",
+            "pip3 install ansible",
+            "ansible-pull -U https://github.com/ethibox/ethibox-playbook --connection=local -i localhost, playbook.yml",
         ]
     }
 
@@ -28,11 +25,12 @@ resource "scaleway_instance_server" "manager_init" {
 }
 
 resource "scaleway_instance_server" "manager" {
-    count = var.swarm_managers
+    count = var.swarm_managers - 1
     name  = "manager-${terraform.workspace}-${count.index + 2}"
     type  = "GP1-XS"
     image = "ubuntu-bionic"
     enable_dynamic_ip = "true"
+    security_group_id = scaleway_instance_security_group.default.id
 
     provisioner "remote-exec" {
         inline = [
@@ -41,8 +39,6 @@ resource "scaleway_instance_server" "manager" {
             "echo \"${scaleway_instance_server.manager_init.0.private_ip} $MANAGER_INIT_PRIVATE_DNS\" >> /etc/hosts",
             "docker swarm join $MANAGER_INIT_PRIVATE_DNS:2377 --token $(docker -H $MANAGER_INIT_PRIVATE_DNS:2375 swarm join-token -q manager)",
             "sed -i '$ d' /etc/hosts",
-            "wget -O /lib/systemd/system/docker-volume.service https://raw.githubusercontent.com/ethibox/stacks/master/docker-volume.service",
-            "systemctl enable --now docker-volume",
         ]
     }
 
