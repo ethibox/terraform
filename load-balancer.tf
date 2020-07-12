@@ -4,7 +4,7 @@ resource "scaleway_lb_beta" "base" {
     ip_id  = scaleway_lb_ip_beta.ip.id
     name   = "load-balancer-${terraform.workspace}"
     region = "fr-par"
-    type   = "LB-S"
+    type   = "lb-s"
 }
 
 resource "scaleway_lb_backend_beta" "http" {
