@@ -11,9 +11,6 @@ MANAGER_INIT_PRIVATE_DNS=$1
 MANAGER_INIT_PRIVATE_IP=$2
 SWARM_TOKEN=$3
 
-export RCLONE_VERSION=v1.52.2
-export RESTIC_VERSION=0.9.6
-
 # Install Ansible Playbook
 apt install -y python3-pip && pip3 install ansible
 ansible-pull -U https://github.com/ethibox/ethibox-playbook --connection=local -i localhost, playbook.yml
