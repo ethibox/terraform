@@ -40,7 +40,7 @@ resource "scaleway_instance_server" "manager_init" {
 }
 
 resource "scaleway_instance_server" "manager" {
-  count = var.swarm_managers - 1
+  count = var.managers - 1
   name  = "manager-${terraform.workspace}-${count.index + 2}"
   type  = "GP1-XS"
   image = "ubuntu-bionic"

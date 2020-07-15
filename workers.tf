@@ -1,5 +1,5 @@
 resource "scaleway_instance_server" "worker" {
-  count = var.swarm_workers
+  count = var.workers
   name  = "worker-${terraform.workspace}-${count.index + 1}"
   type  = "GP1-XS"
   image = "ubuntu-bionic"

@@ -1,8 +1,8 @@
-variable "swarm_managers" {
+variable "managers" {
   default = 1
 }
 
-variable "swarm_workers" {
+variable "workers" {
   default = 0
 }
 
