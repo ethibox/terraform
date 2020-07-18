@@ -59,3 +59,7 @@ unzip rclone-${RCLONE_VERSION}-linux-amd64.zip
 mv rclone-${RCLONE_VERSION}-linux-amd64/rclone /bin/rclone
 chmod +x /bin/rclone
 rm -rf rclone-${RCLONE_VERSION}-linux-amd64 rclone-${RCLONE_VERSION}-linux-amd64.zip
+
+# Deploy traefik
+docker network create --driver=overlay traefik-net
+MODE=global docker stack deploy -c <(curl -so - https://raw.githubusercontent.com/ethibox/stacks/v2/traefik-ssl.yml) traefik

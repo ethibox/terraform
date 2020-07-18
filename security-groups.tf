@@ -9,16 +9,38 @@ resource "scaleway_instance_security_group" "default" {
     port = 22
   }
 
+  # WEB
+
   inbound_rule {
     action = "accept"
     port = 80
   }
 
-  # WEB
-
   inbound_rule {
     action = "accept"
     port = 443
+  }
+
+  # DOCKER
+
+  inbound_rule {
+    action = "accept"
+    port = 4789
+    protocol = "UDP"
+    ip_range = "10.0.0.0/8"
+  }
+
+  inbound_rule {
+    action = "accept"
+    port = 7946
+    ip_range = "10.0.0.0/8"
+  }
+
+  inbound_rule {
+    action = "accept"
+    port = 7946
+    protocol = "UDP"
+    ip_range = "10.0.0.0/8"
   }
 
   inbound_rule {
