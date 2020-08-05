@@ -20,6 +20,12 @@ docker swarm init --advertise-addr ens2:2377
 apt install -y python3-pip && pip3 install ansible
 ansible-pull -U https://github.com/ethibox/ethibox-playbook --connection=local -i localhost, playbook.yml
 
+# Disable auto update
+systemctl disable --now apt-daily.timer
+systemctl disable --now apt-daily.service
+systemctl disable --now apt-daily-upgrade.timer
+systemctl disable --now apt-daily-upgrade.service
+
 # Add LVM
 apt install -y lvm2
 systemctl enable --now lvm2-lvmetad.socket

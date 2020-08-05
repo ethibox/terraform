@@ -15,6 +15,12 @@ SWARM_TOKEN=$3
 apt install -y python3-pip && pip3 install ansible
 ansible-pull -U https://github.com/ethibox/ethibox-playbook --connection=local -i localhost, playbook.yml
 
+# Disable auto update
+systemctl disable --now apt-daily.timer
+systemctl disable --now apt-daily.service
+systemctl disable --now apt-daily-upgrade.timer
+systemctl disable --now apt-daily-upgrade.service
+
 # Install docker
 apt update && apt install -y docker.io
 echo "$MANAGER_INIT_PRIVATE_IP $MANAGER_INIT_PRIVATE_DNS" >> /etc/hosts
