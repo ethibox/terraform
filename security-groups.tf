@@ -1,6 +1,6 @@
 resource "scaleway_instance_security_group" "default" {
   inbound_default_policy = "drop"
-  name = "Security group"
+  name = "security-group-${terraform.workspace}"
 
   # SSH
 
