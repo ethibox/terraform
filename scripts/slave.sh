@@ -12,7 +12,7 @@ MANAGER_INIT_PRIVATE_IP=$2
 SWARM_TOKEN=$3
 
 # Install Ansible Playbook
-apt install -y python3-pip && pip3 install ansible
+apt update && apt install -y python3-pip && pip3 install ansible
 ansible-pull -U https://github.com/ethibox/ethibox-playbook --connection=local -i localhost, playbook.yml
 
 # Disable auto update

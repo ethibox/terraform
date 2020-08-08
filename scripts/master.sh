@@ -12,13 +12,13 @@ MANAGER_INIT_PRIVATE_DNS=$1
 export RCLONE_VERSION=v1.52.2
 export RESTIC_VERSION=0.9.6
 
+# Install Ansible Playbook
+apt update && apt install -y python3-pip && pip3 install ansible
+ansible-pull -U https://github.com/ethibox/ethibox-playbook --connection=local -i localhost, playbook.yml
+
 # Install Docker
 apt update && apt install -y docker.io
 docker swarm init --advertise-addr ens2:2377
-
-# Install Ansible Playbook
-apt install -y python3-pip && pip3 install ansible
-ansible-pull -U https://github.com/ethibox/ethibox-playbook --connection=local -i localhost, playbook.yml
 
 # Disable auto update
 systemctl disable --now apt-daily.timer
