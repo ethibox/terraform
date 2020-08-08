@@ -74,4 +74,21 @@ resource "scaleway_instance_security_group" "default" {
     port = 2049
     ip_range = "10.0.0.0/8"
   }
+
+  # Jitsi Meet
+
+  inbound_rule {
+    action = "accept"
+    port = 4443
+  }
+
+  inbound_rule {
+    action = "accept"
+    port = 4444
+  }
+
+  inbound_rule {
+    action = "accept"
+    port = 4445
+  }
 }

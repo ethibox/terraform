@@ -36,3 +36,24 @@ resource "scaleway_lb_frontend_beta" "https" {
     name = "https-443"
     inbound_port = "443"
 }
+
+# Jitsi Meet
+
+resource "scaleway_lb_backend_beta" "jitsi" {
+    for_each = toset(var.jitsi_ports)
+
+    lb_id = scaleway_lb_beta.base.id
+    name = "jitsi-${each.value}"
+    forward_protocol = "tcp"
+    forward_port = each.value
+    server_ips = concat(scaleway_instance_server.manager_init.*.public_ip,scaleway_instance_server.manager.*.public_ip)
+}
+
+resource "scaleway_lb_frontend_beta" "jitsi" {
+    for_each = toset(var.jitsi_ports)
+
+    lb_id = scaleway_lb_beta.base.id
+    backend_id = scaleway_lb_backend_beta.jitsi[each.key].id
+    name = "jitsi-${each.value}"
+    inbound_port = each.value
+}

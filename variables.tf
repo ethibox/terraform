@@ -21,3 +21,7 @@ variable "secret_key" {
 variable "organization_id" {
   default = ""
 }
+
+variable "jitsi_ports" {
+  default = []
+}
