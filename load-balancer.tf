@@ -10,7 +10,7 @@ resource "scaleway_lb_beta" "base" {
 resource "scaleway_lb_backend_beta" "http" {
     lb_id = scaleway_lb_beta.base.id
     name = "http-80"
-    forward_protocol = "http"
+    forward_protocol = "tcp"
     forward_port = "80"
     server_ips = concat(scaleway_instance_server.manager_init.*.public_ip,scaleway_instance_server.manager.*.public_ip)
 }
@@ -18,7 +18,7 @@ resource "scaleway_lb_backend_beta" "http" {
 resource "scaleway_lb_backend_beta" "https" {
     lb_id = scaleway_lb_beta.base.id
     name = "https-443"
-    forward_protocol = "http"
+    forward_protocol = "tcp"
     forward_port = "443"
     server_ips = concat(scaleway_instance_server.manager_init.*.public_ip,scaleway_instance_server.manager.*.public_ip)
 }
