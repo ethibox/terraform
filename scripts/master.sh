@@ -12,8 +12,11 @@ MANAGER_INIT_PRIVATE_DNS=$1
 export RCLONE_VERSION=v1.52.2
 export RESTIC_VERSION=0.9.6
 
+# Upgrade
+apt update && apt upgrade
+
 # Install Ansible Playbook
-apt update && apt install -y python3-pip && pip3 install ansible
+apt install -y python3-pip && pip3 install ansible
 ansible-pull -U https://github.com/ethibox/ethibox-playbook --connection=local -i localhost, playbook.yml
 
 # Install Docker
