@@ -25,6 +25,16 @@ resource "scaleway_instance_security_group" "default" {
 
   inbound_rule {
     action = "accept"
+    port = 25
+  }
+
+  inbound_rule {
+    action = "accept"
+    port = 143
+  }
+
+  inbound_rule {
+    action = "accept"
     port = 587
   }
 
