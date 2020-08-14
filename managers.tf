@@ -5,12 +5,14 @@ resource "scaleway_instance_volume" "manager_init_volume" {
   size_in_gb = 300
 }
 
+resource "scaleway_instance_ip" "manager_init_ip" {}
+
 resource "scaleway_instance_server" "manager_init" {
   count = 1
   name  = "manager-${terraform.workspace}-${count.index + 1}"
   type  = "GP1-XS"
   image = "ubuntu-bionic"
-  enable_dynamic_ip = "true"
+  ip_id = scaleway_instance_ip.manager_init_ip.id
   security_group_id = scaleway_instance_security_group.default.id
 
   root_volume {
