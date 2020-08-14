@@ -21,6 +21,18 @@ resource "scaleway_instance_security_group" "default" {
     port = 443
   }
 
+  # MAIL
+
+  inbound_rule {
+    action = "accept"
+    port = 587
+  }
+
+  inbound_rule {
+    action = "accept"
+    port = 993
+  }
+
   # DOCKER
 
   inbound_rule {

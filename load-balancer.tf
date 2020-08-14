@@ -57,3 +57,35 @@ resource "scaleway_lb_frontend_beta" "jitsi" {
     name = "jitsi-${each.value}"
     inbound_port = each.value
 }
+
+# Mail
+
+resource "scaleway_lb_backend_beta" "imap" {
+    lb_id = scaleway_lb_beta.base.id
+    name = "imap-993"
+    forward_protocol = "tcp"
+    forward_port = "993"
+    server_ips = scaleway_instance_server.manager_init.*.public_ip
+}
+
+resource "scaleway_lb_frontend_beta" "imap" {
+    lb_id = scaleway_lb_beta.base.id
+    backend_id = scaleway_lb_backend_beta.imap.id
+    name = "imap-993"
+    inbound_port = "993"
+}
+
+resource "scaleway_lb_backend_beta" "smtp" {
+    lb_id = scaleway_lb_beta.base.id
+    name = "smtp-587"
+    forward_protocol = "tcp"
+    forward_port = "587"
+    server_ips = scaleway_instance_server.manager_init.*.public_ip
+}
+
+resource "scaleway_lb_frontend_beta" "stmp" {
+    lb_id = scaleway_lb_beta.base.id
+    backend_id = scaleway_lb_backend_beta.smtp.id
+    name = "smtp-587"
+    inbound_port = "587"
+}
