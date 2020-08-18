@@ -23,5 +23,5 @@ variable "organization_id" {
 }
 
 variable "jitsi_ports" {
-  default = []
+  default = ["4443", "4444", "4445", "4446", "4447", "4448", "4449"]
 }

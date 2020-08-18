@@ -57,3 +57,20 @@ resource "scaleway_lb_frontend_beta" "jitsi" {
     name = "jitsi-${each.value}"
     inbound_port = each.value
 }
+
+# Gogs
+
+resource "scaleway_lb_backend_beta" "gogs" {
+    lb_id = scaleway_lb_beta.base.id
+    name = "gogs-10022"
+    forward_protocol = "tcp"
+    forward_port = "10022"
+    server_ips = concat(scaleway_instance_server.manager_init.*.public_ip,scaleway_instance_server.manager.*.public_ip)
+}
+
+resource "scaleway_lb_frontend_beta" "gogs" {
+    lb_id = scaleway_lb_beta.base.id
+    backend_id = scaleway_lb_backend_beta.gogs.id
+    name = "gogs-10022"
+    inbound_port = "10022"
+}

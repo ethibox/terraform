@@ -113,4 +113,31 @@ resource "scaleway_instance_security_group" "default" {
     action = "accept"
     port = 4445
   }
+
+  inbound_rule {
+    action = "accept"
+    port = 4446
+  }
+
+  inbound_rule {
+    action = "accept"
+    port = 4447
+  }
+
+  inbound_rule {
+    action = "accept"
+    port = 4448
+  }
+
+  inbound_rule {
+    action = "accept"
+    port = 4449
+  }
+
+  # Gogs
+
+  inbound_rule {
+    action = "accept"
+    port = 10022
+  }
 }
