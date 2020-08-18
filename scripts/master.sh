@@ -1,6 +1,7 @@
 #!/bin/bash
 
 export DEBIAN_FRONTEND=noninteractive
+export NEEDRESTART_SUSPEND=y
 
 if [ -z "$1" ]; then
     echo -e "usage: $0 [MANAGER_INIT_PRIVATE_DNS]"
@@ -13,14 +14,14 @@ export RCLONE_VERSION=v1.52.2
 export RESTIC_VERSION=0.9.6
 
 # Upgrade
-apt update && apt upgrade
+apt update && apt upgrade -yq
 
 # Install Ansible Playbook
-apt install -y python3-pip && pip3 install ansible
+apt install -yq python3-pip && pip3 install ansible
 ansible-pull -U https://github.com/ethibox/ethibox-playbook --connection=local -i localhost, playbook.yml
 
 # Install Docker
-apt update && apt install -y docker.io
+apt update && apt install -yq docker.io
 docker swarm init --advertise-addr ens2:2377
 
 # Disable auto update
@@ -30,7 +31,7 @@ systemctl disable --now apt-daily-upgrade.timer
 systemctl disable --now apt-daily-upgrade.service
 
 # Add LVM
-apt install -y lvm2
+apt install -yq lvm2
 systemctl enable --now lvm2-lvmetad.socket
 pvcreate /dev/sda
 vgcreate lvm /dev/sda
@@ -47,7 +48,7 @@ systemctl enable --now docker-volume
 # Install Glusterfs
 mkdir -p /mnt/glusterfs /mnt/data
 echo "127.0.0.1 $MANAGER_INIT_PRIVATE_DNS" >> /etc/hosts
-apt install -y glusterfs-server
+apt install -yq glusterfs-server
 systemctl enable --now glusterd
 gluster peer probe "$MANAGER_INIT_PRIVATE_DNS"
 gluster volume create vol01 transport tcp "$MANAGER_INIT_PRIVATE_DNS:/mnt/glusterfs" force
