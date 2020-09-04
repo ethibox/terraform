@@ -48,7 +48,7 @@ resource "scaleway_lb_backend_beta" "jitsi" {
     name = "jitsi-${each.value}"
     forward_protocol = "tcp"
     forward_port = each.value
-    server_ips = concat(scaleway_instance_server.manager_init.*.public_ip,scaleway_instance_server.manager.*.public_ip)
+    server_ips = concat(scaleway_instance_server.manager_init.*.public_ip,scaleway_instance_server.manager.*.public_ip,scaleway_instance_server.worker.*.public_ip)
 }
 
 resource "scaleway_lb_frontend_beta" "jitsi" {
