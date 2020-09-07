@@ -39,40 +39,23 @@ resource "scaleway_lb_frontend_beta" "https" {
     inbound_port = "443"
 }
 
-# Jitsi Meet
+# Others
 
-resource "scaleway_lb_backend_beta" "jitsi" {
-    for_each = toset(var.jitsi_ports)
+resource "scaleway_lb_backend_beta" "other" {
+    for_each = toset(var.other_ports)
 
     lb_id = scaleway_lb_beta.base.id
-    name = "jitsi-${each.value}"
+    name = "other-${each.value}"
     forward_protocol = "tcp"
     forward_port = each.value
     server_ips = concat(scaleway_instance_server.manager_init.*.public_ip,scaleway_instance_server.manager.*.public_ip,scaleway_instance_server.worker.*.public_ip)
 }
 
-resource "scaleway_lb_frontend_beta" "jitsi" {
-    for_each = toset(var.jitsi_ports)
+resource "scaleway_lb_frontend_beta" "other" {
+    for_each = toset(var.other_ports)
 
     lb_id = scaleway_lb_beta.base.id
-    backend_id = scaleway_lb_backend_beta.jitsi[each.key].id
-    name = "jitsi-${each.value}"
+    backend_id = scaleway_lb_backend_beta.other[each.key].id
+    name = "other-${each.value}"
     inbound_port = each.value
-}
-
-# Gogs
-
-resource "scaleway_lb_backend_beta" "gogs" {
-    lb_id = scaleway_lb_beta.base.id
-    name = "gogs-10022"
-    forward_protocol = "tcp"
-    forward_port = "10022"
-    server_ips = concat(scaleway_instance_server.manager_init.*.public_ip,scaleway_instance_server.manager.*.public_ip)
-}
-
-resource "scaleway_lb_frontend_beta" "gogs" {
-    lb_id = scaleway_lb_beta.base.id
-    backend_id = scaleway_lb_backend_beta.gogs.id
-    name = "gogs-10022"
-    inbound_port = "10022"
 }

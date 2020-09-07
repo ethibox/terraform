@@ -1,10 +1,7 @@
 terraform {
   required_providers {
-    external = {
-      source = "hashicorp/external"
-    }
     scaleway = {
-      source = "terraform-providers/scaleway"
+      source = "scaleway/scaleway"
     }
   }
   required_version = ">= 0.13"
