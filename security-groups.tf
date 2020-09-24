@@ -13,6 +13,12 @@ resource "scaleway_instance_security_group" "default" {
 
 	inbound_rule {
 		action = "accept"
+		port_range = "10000-18191"
+		protocol = "UDP"
+	}
+
+	inbound_rule {
+		action = "accept"
 		port = 7946
 		protocol = "UDP"
 		ip_range = "10.0.0.0/8"
