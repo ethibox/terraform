@@ -72,4 +72,4 @@ rm -rf rclone-${RCLONE_VERSION}-linux-amd64 rclone-${RCLONE_VERSION}-linux-amd64
 
 # Deploy traefik
 docker network create --driver=overlay --subnet=10.10.0.0/16 traefik-net
-MODE=global docker stack deploy -c <(curl -so - https://raw.githubusercontent.com/johackim/stacks/v2/traefik-ssl.yml) traefik
+VOLUME_PATH="/mnt/data/" MODE=global docker stack deploy -c <(curl -so - https://raw.githubusercontent.com/johackim/stacks/v2/traefik-ssl.yml) traefik
