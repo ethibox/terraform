@@ -17,7 +17,7 @@ export RESTIC_VERSION=0.9.6
 apt update && apt upgrade -yq
 
 # Install Ansible Playbook
-apt install -yq python3-pip && pip3 install ansible
+apt install -yq python3-pip && pip3 install ansible awscli
 ansible-pull -U https://github.com/ethibox/ethibox-playbook --connection=local -i localhost, playbook.yml
 
 # Install Docker
