@@ -1,3 +1,4 @@
 provider "scaleway" {
-    region          = var.region
+    region = var.region
+    zone = "${var.region}-1"
 }
