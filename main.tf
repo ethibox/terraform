@@ -1,4 +1,19 @@
-provider "scaleway" {
-    region = var.region
-    zone = "${var.region}-1"
+terraform {
+  required_version = ">= 0.14.0"
+  required_providers {
+    openstack = {
+      source  = "terraform-provider-openstack/openstack"
+      version = "~> 1.53.0"
+    }
+  }
+}
+
+provider "openstack" {
+  alias      = "infomaniak"
+  use_octiva = true
+}
+
+provider "openstack" {
+  alias      = "ovh"
+  use_octiva = true
 }
