@@ -9,11 +9,5 @@ terraform {
 }
 
 provider "openstack" {
-  alias       = "infomaniak"
-  use_octavia = true
-}
-
-provider "openstack" {
-  alias       = "ovh"
   use_octavia = true
 }
