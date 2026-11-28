@@ -4,16 +4,19 @@
 
 Download your `clouds.yaml` file to the `~/.config/openstack/` directory.
 
-Choose your OpenStack provider:
+Each OpenStack provider has its own Terraform workspace, named after its cloud in `clouds.yaml`. The workspace selects the cloud and keeps a separate state, so `OS_CLOUD` is not used.
 
-```bash
-export OS_CLOUD=<openstack|infomaniak|ovh>
-```
-
-Initialize, plan & apply the infrastructure:
+Initialize and create a workspace for each cloud (once):
 
 ```bash
 terraform init
+terraform workspace new <openstack|infomaniak|ovh>
+```
+
+Select a workspace, then plan & apply the infrastructure:
+
+```bash
+terraform workspace select <openstack|infomaniak|ovh>
 terraform plan
 terraform apply
 ```
@@ -21,6 +24,9 @@ terraform apply
 Examples:
 
 ```bash
-OS_CLOUD=ovh TF_VAR_lb_member_address=<IP> TF_VAR_external_network_name=Ext-Net terraform plan
-OS_CLOUD=infomaniak TF_VAR_lb_member_address=<IP> TF_VAR_external_network_name=ext-floating1 terraform plan
+terraform workspace select ovh
+TF_VAR_lb_member_address=<IP> TF_VAR_external_network_name=Ext-Net terraform plan
+
+terraform workspace select infomaniak
+TF_VAR_lb_member_address=<IP> TF_VAR_external_network_name=ext-floating1 terraform plan
 ```

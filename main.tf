@@ -9,5 +9,6 @@ terraform {
 }
 
 provider "openstack" {
+  cloud       = terraform.workspace
   use_octavia = true
 }
