@@ -1,5 +1,7 @@
 # Terraform
 
+[![License](https://img.shields.io/badge/license-GPL%20v3%2B-yellow.svg?label=License&style=flat&colorA=2B323B&colorB=1e2329)](LICENSE.txt)
+
 Terraform configuration to deploy on OpenStack providers (Infomaniak, OVH, ...)
 
 ## 📦 Installation
@@ -40,3 +42,9 @@ To report a vulnerability, please read the [security policy](SECURITY.md).
 Please support me with a one-time or a monthly donation and help me continue my activities.
 
 [![Github sponsor](https://img.shields.io/badge/sponsor-30363D?style=for-the-badge&logo=GitHub-Sponsors)](https://github.com/sponsors/johackim/)
+
+## 📜 License
+
+This project is licensed under the GNU GPL v3.0 - see the [LICENSE.txt](LICENSE.txt) file for details
+
+**Free Software, Hell Yeah!**
