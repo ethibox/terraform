@@ -1,12 +1,10 @@
 # Terraform
 
-## Quick start
+Terraform configuration to deploy on OpenStack providers (Infomaniak, OVH, ...)
+
+## 📦 Installation
 
 Download your `clouds.yaml` file to the `~/.config/openstack/` directory.
-
-Each OpenStack provider has its own Terraform workspace, named after its cloud in `clouds.yaml`. The workspace selects the cloud and keeps a separate state, so `OS_CLOUD` is not used.
-
-Initialize and create a workspace for each cloud (once):
 
 ```bash
 terraform init
@@ -30,3 +28,15 @@ TF_VAR_lb_member_address=<IP> TF_VAR_external_network_name=Ext-Net terraform pla
 terraform workspace select infomaniak
 TF_VAR_lb_member_address=<IP> TF_VAR_external_network_name=ext-floating1 terraform plan
 ```
+
+## 🫱 Contributing
+
+We welcome contributions in all forms. Feel free to open an [issue](https://github.com/ethibox/terraform/issues) or a [pull request](https://github.com/ethibox/terraform/pulls).
+
+To report a vulnerability, please read the [security policy](SECURITY.md).
+
+## 🎁 Support me
+
+Please support me with a one-time or a monthly donation and help me continue my activities.
+
+[![Github sponsor](https://img.shields.io/badge/sponsor-30363D?style=for-the-badge&logo=GitHub-Sponsors)](https://github.com/sponsors/johackim/)
